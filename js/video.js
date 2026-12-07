@@ -1,7 +1,4 @@
 let video = document.getElementById("player1");
-let slider = document.getElementById("slider");
-let volume = document.getElementById("volume");
-volume.textContent = slider.value + "%";
 
 /* Source: https://www.w3schools.com/tags/ref_av_dom.asp */
 window.addEventListener("load", function() {
@@ -15,8 +12,12 @@ window.addEventListener("load", function() {
 document.querySelector("#play").addEventListener("click", function() {
 	console.log("Play Video");
 	video.play()
-	
+
 	/* Source: https://www.w3schools.com/howto/howto_js_rangeslider.asp */
+	let slider = document.getElementById("slider");
+	let volume = document.getElementById("volume");
+	volume.textContent = slider.value + "%";
+	
 	slider.oninput = function() {
 		volume.innerHTML = this.value + "%";
 		video.volume = this.value / 100;
