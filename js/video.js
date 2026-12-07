@@ -3,13 +3,6 @@ let slider = document.getElementById("slider");
 let volume = document.getElementById("volume");
 volume.textContent = slider.value + "%";
 
-/* Source: https://www.w3schools.com/howto/howto_js_rangeslider.asp */
-slider.oninput = function() {
-	volume.innerHTML = this.value + "%";
-	video.volume = this.value / 100;
-	console.log("Volume is", video.volume)
-};
-
 /* Source: https://www.w3schools.com/tags/ref_av_dom.asp */
 window.addEventListener("load", function() {
 	console.log("Good job opening the window");
@@ -22,7 +15,13 @@ window.addEventListener("load", function() {
 document.querySelector("#play").addEventListener("click", function() {
 	console.log("Play Video");
 	video.play()
-	video.volume = slider.value / 100;
+	
+	/* Source: https://www.w3schools.com/howto/howto_js_rangeslider.asp */
+	slider.oninput = function() {
+		volume.innerHTML = this.value + "%";
+		video.volume = this.value / 100;
+		console.log("Volume is", video.volume)
+	};
 });
 
 document.querySelector("#pause").addEventListener("click", function() {
